@@ -1,0 +1,86 @@
+=== Timing reference simulate.py with N=10 buildings ===
+Start: Thu Apr  9 16:08:01 CEST 2026
+building_id, mean_temp, std_temp, pct_above_18, pct_below_15
+10000, 14.01233878811275, 6.367431059312565, 30.941014791508444, 55.542295034537624
+10009, 11.000135812436373, 5.811144379826625, 16.6712734948236, 74.9723590310584
+10014, 14.744169941950119, 7.037733284673848, 38.26367541377415, 52.80837116508215
+10019, 14.735524480624482, 7.030325006703675, 38.14915412864569, 52.92926826787113
+10029, 10.616037322820358, 6.317331938274926, 18.25563221896085, 74.51301795448481
+10031, 12.507072852890545, 6.278432089100354, 24.044722033998173, 66.39513301711693
+10051, 13.289039951277402, 5.999085063388632, 25.97693550756574, 62.859923608050536
+10053, 11.366493551285709, 6.26121798185875, 19.9510754583921, 72.41052538787024
+10056, 14.220114507861702, 6.179461157398302, 31.763454814173965, 57.06174975667784
+10064, 12.71696893739585, 6.964227784263683, 28.79137124461432, 62.75688345539249
+End: Thu Apr  9 16:09:08 CEST 2026
+
+NOTE: divide total seconds by 10 and multiply by 4571 to estimate full dataset time
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 28173172: <time_reference> in cluster <dcc> Done
+
+Job <time_reference> was submitted from host <hpclogin1> by user <s253008> in cluster <dcc> at Thu Apr  9 16:07:54 2026
+Job was executed on host(s) <4*n-62-18-13>, in queue <c02613>, as user <s253008> in cluster <dcc> at Thu Apr  9 16:07:56 2026
+</zhome/9d/7/223409> was used as the home directory.
+</zhome/9d/7/223409/hpc/project> was used as the working directory.
+Started at Thu Apr  9 16:07:56 2026
+Terminated at Thu Apr  9 16:09:08 2026
+Results reported at Thu Apr  9 16:09:08 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J time_reference
+#BSUB -q c02613
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=4GB]"
+#BSUB -W 00:30
+#BSUB -o batch_output/time_reference_%J.out
+#BSUB -e batch_output/time_reference_%J.err
+
+source /dtu/projects/02613_2025/conda/conda_init.sh
+conda activate 02613_2026
+
+cd /zhome/9d/7/223409/hpc/project
+
+N=10
+
+echo "=== Timing reference simulate.py with N=$N buildings ==="
+echo "Start: $(date)"
+
+time python simulate.py $N
+
+echo "End: $(date)"
+
+# Estimate time for all 4571 buildings
+echo ""
+echo "NOTE: divide total seconds by $N and multiply by 4571 to estimate full dataset time"
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   67.65 sec.
+    Max Memory :                                 63 MB
+    Average Memory :                             61.33 MB
+    Total Requested Memory :                     16384.00 MB
+    Delta Memory :                               16321.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                7
+    Run time :                                   72 sec.
+    Turnaround time :                            74 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <batch_output/time_reference_28173172.err> for stderr output of this job.
+

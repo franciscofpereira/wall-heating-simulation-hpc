@@ -1,0 +1,34 @@
+Task 4 — kernprof Analysis of jacobi()
+=======================================
+
+Total time: 23.79s for 3 buildings (~7.9s per building, ~5687 iterations each)
+
+Line-by-line breakdown:
+-----------------------
+
+Line 23 | 54.5% | u_new = 0.25 * (u[1:-1, :-2] + u[1:-1, 2:] + u[:-2, 1:-1] + u[2:, 1:-1])
+    Computes the Jacobi update: average of left, right, up, down neighbors.
+    Uses NumPy slicing over the FULL 514x514 grid (~262k points), even though
+    only ~50-80k interior points are needed. ~75% of this work is wasted on
+    walls and exterior points.
+
+Line 25 | 20.5% | delta = np.abs(u[1:-1, 1:-1][interior_mask] - u_new_interior).max()
+    Convergence check: computes the max change across all interior points.
+    Uses boolean fancy indexing (slow) twice and a global max() every iteration.
+
+Line 26 | 13.1% | u[1:-1, 1:-1][interior_mask] = u_new_interior
+    Writes the new values back into the grid for interior points only.
+    Boolean fancy indexing for write is slower than contiguous array slices.
+
+Line 24 | 11.7% | u_new_interior = u_new[interior_mask]
+    Extracts only the interior values from the full update array.
+    Boolean fancy indexing on a large array — creates a copy each iteration.
+
+Lines 19,21,28 | <0.1% | np.copy, loop overhead, convergence check
+    Negligible cost.
+
+Summary of bottlenecks:
+-----------------------
+1. Full-grid computation (line 23): wasteful — only interior points need updating.
+2. Fancy indexing with boolean masks (lines 24-26): slower than direct array slices.
+3. Convergence check every iteration (line 25): could be checked less frequently.

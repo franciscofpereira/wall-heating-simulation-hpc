@@ -1,0 +1,60 @@
+Task 2 — Reference Implementation Timing & Analysis
+====================================================
+
+SCRIPT FAMILIARIZATION:
+The reference simulate.py implements the steady-state heat diffusion problem
+using the Jacobi iterative method:
+
+1. load_data(bid): Loads domain (514×514 grid with boundary conditions) and
+   interior_mask (binary mask marking which grid points to update).
+
+2. jacobi(): Iteratively updates interior points as the average of their
+   4 neighbors until convergence (max change < atol) or max iterations reached.
+
+3. summary_stats(): Computes 4 metrics on converged solution:
+   - mean temperature in rooms
+   - std deviation
+   - % area above 18°C (mold threshold)
+   - % area below 15°C (comfort threshold)
+
+4. Main loop: Loads all floor plans, runs jacobi on each, prints CSV results.
+
+
+TIMING RESULTS (batch job, N=10 buildings):
+============================================
+Start: Thu Apr  9 16:08:01 CEST 2026
+End:   Thu Apr  9 16:09:08 CEST 2026
+
+Wall time: 67 seconds for N=10 buildings
+CPU time:  67.65 seconds (single-threaded on 4-core node)
+Memory:    ~63 MB
+
+
+ESTIMATION FOR FULL DATASET (4571 buildings):
+==============================================
+Method: Linear extrapolation from N=10 measurements
+
+  Time per building: 67 sec / 10 = 6.7 sec/building
+  Total time estimate: 6.7 × 4571 = 30,625 seconds
+
+  Conversion: 30,625 sec = 510.4 min = 8.51 hours
+
+Caveat: This is a lower bound. Actual runtime may be higher due to:
+  - Variance in convergence speed per building
+  - System overhead (I/O, memory allocation)
+  - Load imbalance if running on shared hardware
+
+Conservative estimate: ~9-10 hours for full dataset with this reference impl.
+
+
+KEY OBSERVATIONS:
+- Each building averages ~6.7 seconds (jacobi + I/O)
+- Interior points per building range ~20-30% of 512×512 grid
+- Iterations to convergence vary per building (~5,700 avg in test set)
+- Single-threaded implementation leaves significant room for optimization
+
+CONCLUSION:
+The reference implementation is slow but correct. Major bottleneck is the
+full-grid computation in jacobi (54.5% of time) even though only interior
+points are updated. Parallelization and algorithmic optimization are needed
+to process all 4571 buildings in reasonable time.
