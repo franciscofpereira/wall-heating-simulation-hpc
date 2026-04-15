@@ -11,7 +11,7 @@
 source /dtu/projects/02613_2025/conda/conda_init.sh
 conda activate 02613_2026
 
-cd /zhome/9d/7/223409/hpc/project
+cd /zhome/ba/3/223482/Desktop/hpc/project/task2
 
 N=10
 
