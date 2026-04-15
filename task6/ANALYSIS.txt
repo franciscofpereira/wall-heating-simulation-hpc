@@ -1,0 +1,41 @@
+Task 6 - Dynamic Scheduling Analysis
+===================================
+
+STATIC BASELINE (from Task 5, N=100):
+=====================================
+  W= 1:  1536.71 s
+  W= 2:   843.38 s
+  W= 4:   416.93 s
+  W= 8:   380.44 s
+  W=16:   209.98 s
+
+DYNAMIC TIMINGS (N=100):
+===================================
+  W= 1:  1603.62 s  -> Speedup 1.000x
+  W= 2:   775.66 s  -> Speedup 2.067x
+  W= 4:   405.92 s  -> Speedup 3.951x
+  W= 8:   249.45 s  -> Speedup 6.429x
+  W=16:   240.77 s  -> Speedup 6.660x
+
+6a) DID IT GET FASTER?
+=====================
+  W= 1: dynamic slower by 4.35% (static=1536.71s, dynamic=1603.62s)
+  W= 2: dynamic faster by 8.03% (static=843.38s, dynamic=775.66s)
+  W= 4: dynamic faster by 2.64% (static=416.93s, dynamic=405.92s)
+  W= 8: dynamic faster by 34.43% (static=380.44s, dynamic=249.45s)
+  W=16: dynamic slower by 14.66% (static=209.98s, dynamic=240.77s)
+  Average delta across shared worker counts: +5.22%
+
+6b) SPEED-UP IMPROVED OR WORSENED?
+=================================
+  W= 1: dynamic speedup worsened by 0.00% (static=1.000x, dynamic=1.000x)
+  W= 2: dynamic speedup improved by 13.46% (static=1.822x, dynamic=2.067x)
+  W= 4: dynamic speedup improved by 7.18% (static=3.686x, dynamic=3.951x)
+  W= 8: dynamic speedup improved by 59.15% (static=4.039x, dynamic=6.429x)
+  W=16: dynamic speedup worsened by 8.99% (static=7.318x, dynamic=6.660x)
+
+FULL DATASET ESTIMATE WITH BEST DYNAMIC CONFIG:
+==============================================
+  Best dynamic run: W=16, T=240.77s for N=100
+  Estimated for 4571 buildings: 11006s
+  = 183.4 min = 3.06 hours

@@ -1,0 +1,25 @@
+Task 7 - Numba JIT CPU Analysis
+===============================
+
+Input size for timing: N=20
+Reference wall time: 211.93s
+Numba wall time:     41.88s
+Measured speedup:    5.060x
+Max abs difference (reference vs numba): 0.000e+00
+
+7a) PERFORMANCE VS REFERENCE
+============================
+Numba is faster by 5.06x on this subset.
+
+7b) FUNCTION EXPLANATION + CACHE PATTERN
+========================================
+- Two-grid Jacobi: read from u, write to u_next, then swap.
+- Keeps numerical behavior equivalent to the reference method.
+- Row-major friendly traversal (i outer, j inner) improves locality.
+- Neighbor reads reuse nearby cache lines, lowering memory traffic.
+- JIT compilation removes Python loop overhead in the hot path.
+
+7c) FULL DATASET ESTIMATE (4571 BUILDINGS)
+==========================================
+Estimated total with Numba: 9572s
+= 159.5 min = 2.66 hours
