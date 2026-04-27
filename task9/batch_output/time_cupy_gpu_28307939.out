@@ -1,50 +1,43 @@
 Sender: LSF System <lsfadmin@hpc.dtu.dk>
-Subject: Job 28218956: <time_reference_gpu> in cluster <dcc> Done
+Subject: Job 28307939: <time_cupy_gpu> in cluster <dcc> Done
 
-Job <time_reference_gpu> was submitted from host <n-62-27-23> by user <s252992> in cluster <dcc> at Wed Apr 15 15:25:59 2026
-Job was executed on host(s) <4*n-62-18-4>, in queue <gpua40>, as user <s252992> in cluster <dcc> at Wed Apr 15 15:36:13 2026
+Job <time_cupy_gpu> was submitted from host <n-62-27-19> by user <s252992> in cluster <dcc> at Mon Apr 27 21:00:14 2026
+Job was executed on host(s) <4*n-62-18-13>, in queue <c02613>, as user <s252992> in cluster <dcc> at Mon Apr 27 21:00:16 2026
 </zhome/59/5/223479> was used as the home directory.
 </zhome/59/5/223479/Documents/Python-and-HPC/task9> was used as the working directory.
-Started at Wed Apr 15 15:36:13 2026
-Terminated at Wed Apr 15 15:36:38 2026
-Results reported at Wed Apr 15 15:36:38 2026
+Started at Mon Apr 27 21:00:16 2026
+Terminated at Mon Apr 27 21:00:43 2026
+Results reported at Mon Apr 27 21:00:43 2026
 
 Your job looked like:
 
 ------------------------------------------------------------
 # LSBATCH: User input
 #!/bin/bash
-#BSUB -J time_reference_gpu
-#BSUB -q gpua40
+#BSUB -J time_cupy_gpu
+#BSUB -q c02613
 #BSUB -n 4
-#BSUB -gpu "num=1:mode=exclusive_process"
 #BSUB -R "span[hosts=1]"
 #BSUB -R "rusage[mem=4GB]"
-#BSUB -W 01:00
-#BSUB -o batch_output/time_reference_gpu_%J.out
-#BSUB -e batch_output/time_reference_gpu_%J.err
+#BSUB -W 00:30
+#BSUB -o batch_output/time_cupy_gpu_%J.out
+#BSUB -e batch_output/time_cupy_gpu_%J.err
 
 mkdir -p batch_output
 
 source /dtu/projects/02613_2025/conda/conda_init.sh
 conda activate 02613_2026
-export CUDA_ARCH=sm_70
+
 cd ~/Documents/Python-and-HPC/task9
 
 N=10
-
-echo "=== Timing GPU simulate.py with N=$N buildings ==="
+echo "=== Timing CuPy simulate.py with N=$N buildings ==="
 echo "Start: $(date)"
-
 time python simulate.py $N
-
 echo "End: $(date)"
 
-# Estimate time for all 4571 buildings
 echo ""
 echo "NOTE: divide total seconds by $N and multiply by 4571 to estimate full dataset time"
-
-
 
 ------------------------------------------------------------
 
@@ -52,21 +45,21 @@ Successfully completed.
 
 Resource usage summary:
 
-    CPU time :                                   23.00 sec.
-    Max Memory :                                 130 MB
-    Average Memory :                             130.00 MB
+    CPU time :                                   23.19 sec.
+    Max Memory :                                 149 MB
+    Average Memory :                             149.00 MB
     Total Requested Memory :                     16384.00 MB
-    Delta Memory :                               16254.00 MB
+    Delta Memory :                               16235.00 MB
     Max Swap :                                   -
     Max Processes :                              4
     Max Threads :                                10
-    Run time :                                   25 sec.
-    Turnaround time :                            639 sec.
+    Run time :                                   27 sec.
+    Turnaround time :                            29 sec.
 
 The output (if any) follows:
 
-=== Timing GPU simulate.py with N=10 buildings ===
-Start: Wed Apr 15 15:36:17 CEST 2026
+=== Timing CuPy simulate.py with N=10 buildings ===
+Start: Mon Apr 27 21:00:19 CEST 2026
 building_id, mean_temp, std_temp, pct_above_18, pct_below_15
 10000, 14.01233878811275, 6.367431059312565, 30.941014791508444, 55.542295034537624
 10009, 11.000135812436373, 5.811144379826625, 16.6712734948236, 74.9723590310584
@@ -78,12 +71,12 @@ building_id, mean_temp, std_temp, pct_above_18, pct_below_15
 10053, 11.366493551285709, 6.26121798185875, 19.9510754583921, 72.41052538787024
 10056, 14.220114507861702, 6.179461157398302, 31.763454814173965, 57.06174975667784
 10064, 12.71696893739585, 6.964227784263683, 28.79137124461432, 62.75688345539249
-End: Wed Apr 15 15:36:38 CEST 2026
+End: Mon Apr 27 21:00:43 CEST 2026
 
 NOTE: divide total seconds by 10 and multiply by 4571 to estimate full dataset time
 
 
 PS:
 
-Read file <batch_output/time_reference_gpu_28218956.err> for stderr output of this job.
+Read file <batch_output/time_cupy_gpu_28307939.err> for stderr output of this job.
 
