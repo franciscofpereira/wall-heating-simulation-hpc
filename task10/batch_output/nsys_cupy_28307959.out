@@ -1,0 +1,193 @@
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 28307959: <nsys_cupy_profile> in cluster <dcc> Done
+
+Job <nsys_cupy_profile> was submitted from host <n-62-27-19> by user <s252992> in cluster <dcc> at Mon Apr 27 21:27:32 2026
+Job was executed on host(s) <4*n-62-18-13>, in queue <c02613>, as user <s252992> in cluster <dcc> at Mon Apr 27 21:27:34 2026
+</zhome/59/5/223479> was used as the home directory.
+</zhome/59/5/223479/Documents/Python-and-HPC/task10> was used as the working directory.
+Started at Mon Apr 27 21:27:34 2026
+Terminated at Mon Apr 27 21:28:23 2026
+Results reported at Mon Apr 27 21:28:23 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J nsys_cupy_profile
+#BSUB -q c02613
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=4GB]"
+#BSUB -W 00:30
+#BSUB -o batch_output/nsys_cupy_%J.out
+#BSUB -e batch_output/nsys_cupy_%J.err
+
+mkdir -p batch_output
+
+source /dtu/projects/02613_2025/conda/conda_init.sh
+conda activate 02613_2026
+
+cd ~/Documents/Python-and-HPC/task10
+
+N=10
+echo "=== Profiling CuPy simulate.py with nsys ==="
+echo "Start: $(date)"
+
+nsys profile --stats=true -o batch_output/cupy_profile python ../task9/simulate.py $N
+
+echo "End: $(date)"
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   50.00 sec.
+    Max Memory :                                 845 MB
+    Average Memory :                             397.00 MB
+    Total Requested Memory :                     16384.00 MB
+    Delta Memory :                               15539.00 MB
+    Max Swap :                                   -
+    Max Processes :                              8
+    Max Threads :                                33
+    Run time :                                   49 sec.
+    Turnaround time :                            51 sec.
+
+The output (if any) follows:
+
+=== Profiling CuPy simulate.py with nsys ===
+Start: Mon Apr 27 21:27:37 CEST 2026
+building_id, mean_temp, std_temp, pct_above_18, pct_below_15
+10000, 14.01233878811275, 6.367431059312565, 30.941014791508444, 55.542295034537624
+10009, 11.000135812436373, 5.811144379826625, 16.6712734948236, 74.9723590310584
+10014, 14.744169941950119, 7.037733284673848, 38.26367541377415, 52.80837116508215
+10019, 14.735524480624482, 7.030325006703675, 38.14915412864569, 52.92926826787113
+10029, 10.616037322820358, 6.317331938274926, 18.25563221896085, 74.51301795448481
+10031, 12.507072852890545, 6.278432089100354, 24.044722033998173, 66.39513301711693
+10051, 13.289039951277402, 5.999085063388632, 25.97693550756574, 62.859923608050536
+10053, 11.366493551285709, 6.26121798185875, 19.9510754583921, 72.41052538787024
+10056, 14.220114507861702, 6.179461157398302, 31.763454814173965, 57.06174975667784
+10064, 12.71696893739585, 6.964227784263683, 28.79137124461432, 62.75688345539249
+Generating '/tmp/nsys-report-8035.qdstrm'
+[1/8] [0%                          ] cupy_profile.nsys-rep[1/8] [0%                          ] cupy_profile.nsys-rep[1/8] [0%                          ] cupy_profile.nsys-rep[1/8] [0%                          ] cupy_profile.nsys-rep[1/8] [========================100%] cupy_profile.nsys-rep
+[2/8] [0%                          ] cupy_profile.sqlite[2/8] [1%                          ] cupy_profile.sqlite[2/8] [2%                          ] cupy_profile.sqlite[2/8] [3%                          ] cupy_profile.sqlite[2/8] [4%                          ] cupy_profile.sqlite[2/8] [5%                          ] cupy_profile.sqlite[2/8] [6%                          ] cupy_profile.sqlite[2/8] [7%                          ] cupy_profile.sqlite[2/8] [8%                          ] cupy_profile.sqlite[2/8] [9%                          ] cupy_profile.sqlite[2/8] [10%                         ] cupy_profile.sqlite[2/8] [11%                         ] cupy_profile.sqlite[2/8] [12%                         ] cupy_profile.sqlite[2/8] [13%                         ] cupy_profile.sqlite[2/8] [14%                         ] cupy_profile.sqlite[2/8] [=15%                        ] cupy_profile.sqlite[2/8] [=16%                        ] cupy_profile.sqlite[2/8] [=17%                        ] cupy_profile.sqlite[2/8] [==18%                       ] cupy_profile.sqlite[2/8] [==19%                       ] cupy_profile.sqlite[2/8] [==20%                       ] cupy_profile.sqlite[2/8] [==21%                       ] cupy_profile.sqlite[2/8] [===22%                      ] cupy_profile.sqlite[2/8] [===23%                      ] cupy_profile.sqlite[2/8] [===24%                      ] cupy_profile.sqlite[2/8] [====25%                     ] cupy_profile.sqlite[2/8] [====26%                     ] cupy_profile.sqlite[2/8] [====27%                     ] cupy_profile.sqlite[2/8] [====28%                     ] cupy_profile.sqlite[2/8] [=====29%                    ] cupy_profile.sqlite[2/8] [=====30%                    ] cupy_profile.sqlite[2/8] [=====31%                    ] cupy_profile.sqlite[2/8] [=====32%                    ] cupy_profile.sqlite[2/8] [======33%                   ] cupy_profile.sqlite[2/8] [======34%                   ] cupy_profile.sqlite[2/8] [======35%                   ] cupy_profile.sqlite[2/8] [=======36%                  ] cupy_profile.sqlite[2/8] [=======37%                  ] cupy_profile.sqlite[2/8] [=======38%                  ] cupy_profile.sqlite[2/8] [=======39%                  ] cupy_profile.sqlite[2/8] [========40%                 ] cupy_profile.sqlite[2/8] [========41%                 ] cupy_profile.sqlite[2/8] [========42%                 ] cupy_profile.sqlite[2/8] [=========43%                ] cupy_profile.sqlite[2/8] [=========44%                ] cupy_profile.sqlite[2/8] [=========45%                ] cupy_profile.sqlite[2/8] [=========46%                ] cupy_profile.sqlite[2/8] [==========47%               ] cupy_profile.sqlite[2/8] [==========48%               ] cupy_profile.sqlite[2/8] [==========49%               ] cupy_profile.sqlite[2/8] [===========50%              ] cupy_profile.sqlite[2/8] [===========51%              ] cupy_profile.sqlite[2/8] [===========52%              ] cupy_profile.sqlite[2/8] [===========53%              ] cupy_profile.sqlite[2/8] [============54%             ] cupy_profile.sqlite[2/8] [============55%             ] cupy_profile.sqlite[2/8] [============56%             ] cupy_profile.sqlite[2/8] [============57%             ] cupy_profile.sqlite[2/8] [=============58%            ] cupy_profile.sqlite[2/8] [=============59%            ] cupy_profile.sqlite[2/8] [=============60%            ] cupy_profile.sqlite[2/8] [==============61%           ] cupy_profile.sqlite[2/8] [==============62%           ] cupy_profile.sqlite[2/8] [==============63%           ] cupy_profile.sqlite[2/8] [==============64%           ] cupy_profile.sqlite[2/8] [===============65%          ] cupy_profile.sqlite[2/8] [===============66%          ] cupy_profile.sqlite[2/8] [===============67%          ] cupy_profile.sqlite[2/8] [================68%         ] cupy_profile.sqlite[2/8] [================69%         ] cupy_profile.sqlite[2/8] [================70%         ] cupy_profile.sqlite[2/8] [================71%         ] cupy_profile.sqlite[2/8] [=================72%        ] cupy_profile.sqlite[2/8] [=================73%        ] cupy_profile.sqlite[2/8] [=================74%        ] cupy_profile.sqlite[2/8] [==================75%       ] cupy_profile.sqlite[2/8] [==================76%       ] cupy_profile.sqlite[2/8] [==================77%       ] cupy_profile.sqlite[2/8] [==================78%       ] cupy_profile.sqlite[2/8] [===================79%      ] cupy_profile.sqlite[2/8] [===================80%      ] cupy_profile.sqlite[2/8] [===================81%      ] cupy_profile.sqlite[2/8] [===================82%      ] cupy_profile.sqlite[2/8] [====================83%     ] cupy_profile.sqlite[2/8] [====================84%     ] cupy_profile.sqlite[2/8] [====================85%     ] cupy_profile.sqlite[2/8] [=====================86%    ] cupy_profile.sqlite[2/8] [=====================87%    ] cupy_profile.sqlite[2/8] [=====================88%    ] cupy_profile.sqlite[2/8] [=====================89%    ] cupy_profile.sqlite[2/8] [======================90%   ] cupy_profile.sqlite[2/8] [======================91%   ] cupy_profile.sqlite[2/8] [======================92%   ] cupy_profile.sqlite[2/8] [=======================93%  ] cupy_profile.sqlite[2/8] [=======================94%  ] cupy_profile.sqlite[2/8] [=======================95%  ] cupy_profile.sqlite[2/8] [=======================96%  ] cupy_profile.sqlite[2/8] [========================97% ] cupy_profile.sqlite[2/8] [========================98% ] cupy_profile.sqlite[2/8] [========================99% ] cupy_profile.sqlite[2/8] [========================100%] cupy_profile.sqlite[2/8] [========================100%] cupy_profile.sqlite
+[3/8] Executing 'nvtxsum' stats report
+
+ Time (%)  Total Time (ns)  Instances   Avg (ns)   Med (ns)  Min (ns)   Max (ns)   StdDev (ns)   Style               Range             
+ --------  ---------------  ---------  ----------  --------  --------  ----------  -----------  -------  ------------------------------
+    100.0       8701588321        439  19821385.7   23451.0     21619  8690621988  414779562.1  PushPop  CCCL:cub::DeviceReduce::Reduce
+
+[4/8] Executing 'osrtsum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)     Med (ns)    Min (ns)   Max (ns)   StdDev (ns)           Name         
+ --------  ---------------  ---------  -----------  -----------  ---------  ---------  -----------  ----------------------
+     50.8       1307881596         25   52315263.8   50462716.0       5314  151948910   49253401.3  poll                  
+     31.2        803671910          1  803671910.0  803671910.0  803671910  803671910          0.0  sem_wait              
+      9.9        256181283        619     413863.1     406509.0       1312    2346837     196571.3  open64                
+      5.1        132187999        501     263848.3      17117.0       1095   21431678    1265869.3  ioctl                 
+      1.5         37463758        628      59655.7       4499.0       1004   10904922     591935.9  read                  
+      0.5         13512693         25     540507.7     125300.0       2303    2123275     658488.4  fread                 
+      0.3          7355893         47     156508.4       5259.0       1594    2114340     393208.7  fopen                 
+      0.2          4155164       1098       3784.3       1106.0       1005    1316374      54380.2  fclose                
+      0.1          3633998         31     117225.7       1436.0       1007    1087486     309146.3  fcntl                 
+      0.1          3003836         10     300383.6     137614.5      63209    1765050     515884.2  sem_timedwait         
+      0.1          2284696        152      15030.9       2182.5       1647    1134119      93198.4  mmap64                
+      0.0          1145517          5     229103.4      73515.0      55501     476257     224205.0  pthread_create        
+      0.0          1029752        267       3856.7       1222.0       1000      39594       4938.6  fgets                 
+      0.0           966123          8     120765.4       4490.5       2251     663119     238070.4  fopen64               
+      0.0           865929         22      39360.4      16503.0       3353     479178      99359.7  mmap                  
+      0.0           726104        115       6313.9       5317.0       4399      39720       3788.9  munmap                
+      0.0           334288          1     334288.0     334288.0     334288     334288          0.0  pthread_cond_wait     
+      0.0            77201          1      77201.0      77201.0      77201      77201          0.0  waitpid               
+      0.0            67739          7       9677.0       6869.0       5023      20545       5393.6  pipe2                 
+      0.0            33715          6       5619.2       5790.0       1720      10336       3341.8  open                  
+      0.0            24156          9       2684.0       2466.0       1041       4937       1186.0  write                 
+      0.0            21598          2      10799.0      10799.0       6248      15350       6436.1  fflush                
+      0.0            19449          3       6483.0       5734.0       5326       8389       1663.2  pthread_cond_broadcast
+      0.0            18454          2       9227.0       9227.0       6275      12179       4174.8  socket                
+      0.0            12787          3       4262.3       2411.0       1525       8851       3998.5  pthread_cond_signal   
+      0.0            12001          1      12001.0      12001.0      12001      12001          0.0  connect               
+      0.0             9873          3       3291.0       3357.0       1876       4640       1383.2  fwrite                
+      0.0             6696          4       1674.0       1546.5       1012       2591        771.4  sigaction             
+      0.0             4053          1       4053.0       4053.0       4053       4053          0.0  fputs                 
+      0.0             3914          2       1957.0       1957.0       1127       2787       1173.8  dup2                  
+      0.0             2051          1       2051.0       2051.0       2051       2051          0.0  bind                  
+      0.0             1930          1       1930.0       1930.0       1930       1930          0.0  flockfile             
+
+[5/8] Executing 'cudaapisum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)   Med (ns)   Min (ns)  Max (ns)   StdDev (ns)              Name            
+ --------  ---------------  ---------  ----------  ---------  --------  ---------  -----------  ----------------------------
+     86.4        152793546          6  25465591.0   177325.5    114920  151235296   61615066.6  cudaMalloc                  
+      8.9         15761102          2   7880551.0  7880551.0   1945681   13815421    8393173.6  cudaHostAlloc               
+      2.3          4025183        851      4729.9     4375.0      3299      40900       1893.2  cuLaunchKernel              
+      1.4          2403495        173     13893.0    13403.0     12054      48859       2937.5  cudaMemcpyAsync             
+      0.6          1083768          4    270942.0   233299.0    198722     418448      99718.9  cuModuleLoadData            
+      0.2           435638        185      2354.8     2319.0      1911       7282        395.1  cudaStreamSynchronize       
+      0.1            95082        150       633.9      559.0       485       7696        641.8  cudaStreamIsCapturing_v10000
+      0.0            84854          1     84854.0    84854.0     84854      84854          0.0  cudaMemGetInfo              
+      0.0            25737          5      5147.4     4688.0      4469       6826        967.9  cudaLaunchKernel            
+      0.0            15498          4      3874.5     4280.0       656       6282       2391.2  cudaEventQuery              
+      0.0            15015          2      7507.5     7507.5      5518       9497       2813.6  cudaEventRecord             
+      0.0            10831          2      5415.5     5415.5      3638       7193       2513.8  cudaEventCreateWithFlags    
+      0.0             4836          1      4836.0     4836.0      4836       4836          0.0  cuInit                      
+      0.0             2256          1      2256.0     2256.0      2256       2256          0.0  cudaEventDestroy            
+      0.0             1269          1      1269.0     1269.0      1269       1269          0.0  cuModuleGetLoadingMode      
+
+[6/8] Executing 'gpukernsum' stats report
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)     GridXYZ         BlockXYZ                      Name                 
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  --------------  --------------  --------------------------------------
+     28.0          1444449        135   10699.6   10688.0     10592     11072         61.9   512    1    1   512    1    1  cupy_scan_naive                       
+     21.3          1097224        151    7266.4    7232.0      6880      8448        286.5  2048    1    1   128    1    1  cupy_getitem_mask                     
+     11.6           598943        106    5650.4    5632.0      5568      5984         84.5   512    1    1   256    1    1  cupy_bsum_shfl                        
+     10.4           536643         64    8385.0    8256.0      7840     10176        474.3  2048    1    1   128    1    1  cupy_add__float64_float64_float64     
+      8.2           421759        123    3428.9    3424.0      3360      3744         50.5     1    1    1   512    1    1  cupy_scan_naive                       
+      3.8           198141         27    7338.6    7328.0      7104      7616        129.0  2048    1    1   128    1    1  cupy_multiply__float_float64_float64  
+      3.1           158879         35    4539.4    4512.0      4417      4800         70.7   768    1    1   128    1    1  cupy_absolute__float64_float64        
+      3.0           153285         32    4790.2    4768.5      4672      4960         69.7   768    1    1   128    1    1  cupy_subtract__float64_float64_float64
+      1.4            72063         15    4804.2    4800.0      4704      5120         92.8   804    1    1   128    1    1  cupy_subtract__float64_float64_float64
+      1.3            69602         15    4640.1    4608.0      4512      4960        112.1   804    1    1   128    1    1  cupy_absolute__float64_float64        
+      0.8            42526         10    4252.6    4224.0      4159      4384         76.0   531    1    1   128    1    1  cupy_subtract__float64_float64_float64
+      0.8            41663         10    4166.3    4160.0      4128      4192         25.1   531    1    1   128    1    1  cupy_absolute__float64_float64        
+      0.8            39519         11    3592.6    3584.0      3583      3616         14.8   355    1    1   128    1    1  cupy_absolute__float64_float64        
+      0.8            38848          9    4316.4    4288.0      4256      4480         68.7   622    1    1   128    1    1  cupy_absolute__float64_float64        
+      0.8            38753         10    3875.3    3872.5      3808      3904         31.8   355    1    1   128    1    1  cupy_subtract__float64_float64_float64
+      0.6            32544          8    4068.0    4064.0      4032      4096         20.5   433    1    1   128    1    1  cupy_subtract__float64_float64_float64
+      0.6            31103          7    4443.3    4416.0      4416      4544         50.2   622    1    1   128    1    1  cupy_subtract__float64_float64_float64
+      0.6            30559          8    3819.9    3808.0      3808      3840         16.4   433    1    1   128    1    1  cupy_absolute__float64_float64        
+      0.5            26975          8    3371.9    3328.0      3327      3680        124.5   205    1    1   128    1    1  cupy_absolute__float64_float64        
+      0.5            24960          7    3565.7    3553.0      3520      3647         44.4   205    1    1   128    1    1  cupy_subtract__float64_float64_float64
+      0.3            13504          1   13504.0   13504.0     13504     13504          0.0  2065    1    1   128    1    1  cupy_copy__float64_float64            
+      0.2            11904          3    3968.0    3968.0      3936      4000         32.0   434    1    1   128    1    1  cupy_subtract__float64_float64_float64
+      0.2            11840          3    3946.7    3968.0      3904      3968         37.0   426    1    1   128    1    1  cupy_subtract__float64_float64_float64
+      0.2            11232          3    3744.0    3744.0      3744      3744          0.0   434    1    1   128    1    1  cupy_absolute__float64_float64        
+      0.2            11168          3    3722.7    3712.0      3712      3744         18.5   426    1    1   128    1    1  cupy_absolute__float64_float64        
+
+[7/8] Executing 'gpumemtimesum' stats report
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)      Operation     
+ --------  ---------------  -----  --------  --------  --------  --------  -----------  ------------------
+     86.3          1498274      2  749137.0  749137.0    173984   1324290     813389.2  [CUDA memcpy HtoD]
+     13.7           237571    166    1431.2    1408.0      1376      1824         56.2  [CUDA memcpy DtoH]
+
+[8/8] Executing 'gpumemsizesum' stats report
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)      Operation     
+ ----------  -----  --------  --------  --------  --------  -----------  ------------------
+     23.757      2    11.879    11.879     2.621    21.136       13.092  [CUDA memcpy HtoD]
+      0.001    166     0.000     0.000     0.000     0.000        0.000  [CUDA memcpy DtoH]
+
+Generated:
+    /zhome/59/5/223479/Documents/Python-and-HPC/task10/batch_output/cupy_profile.qdstrm
+    /zhome/59/5/223479/Documents/Python-and-HPC/task10/batch_output/cupy_profile.nsys-rep
+    /zhome/59/5/223479/Documents/Python-and-HPC/task10/batch_output/cupy_profile.sqlite
+End: Mon Apr 27 21:28:23 CEST 2026
+
+
+PS:
+
+Read file <batch_output/nsys_cupy_28307959.err> for stderr output of this job.
+
