@@ -1,0 +1,77 @@
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 28307931: <cuda_kernel_timing> in cluster <dcc> Done
+
+Job <cuda_kernel_timing> was submitted from host <n-62-27-19> by user <s252992> in cluster <dcc> at Mon Apr 27 20:53:41 2026
+Job was executed on host(s) <4*n-62-18-13>, in queue <c02613>, as user <s252992> in cluster <dcc> at Mon Apr 27 20:53:42 2026
+</zhome/59/5/223479> was used as the home directory.
+</zhome/59/5/223479/Documents/Python-and-HPC/task8> was used as the working directory.
+Started at Mon Apr 27 20:53:42 2026
+Terminated at Mon Apr 27 20:53:57 2026
+Results reported at Mon Apr 27 20:53:57 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J cuda_kernel_timing
+#BSUB -q c02613
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=4GB]"
+#BSUB -W 00:30
+#BSUB -o batch_output/cuda_kernel_%J.out
+#BSUB -e batch_output/cuda_kernel_%J.err
+
+mkdir -p batch_output
+
+source /dtu/projects/02613_2025/conda/conda_init.sh
+conda activate 02613_2026
+
+cd ~/Documents/Python-and-HPC/task8
+
+N=10
+echo "=== Timing simulate_cuda_kernel.py with N=$N ==="
+echo "Start: $(date)"
+time python simulate_cuda_kernel.py $N
+echo "End: $(date)"
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   11.74 sec.
+    Max Memory :                                 139 MB
+    Average Memory :                             139.00 MB
+    Total Requested Memory :                     16384.00 MB
+    Delta Memory :                               16245.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                10
+    Run time :                                   15 sec.
+    Turnaround time :                            16 sec.
+
+The output (if any) follows:
+
+=== Timing simulate_cuda_kernel.py with N=10 ===
+Start: Mon Apr 27 20:53:45 CEST 2026
+building_id, mean_temp, std_temp, pct_above_18, pct_below_15
+10000, 14.016701434535019, 6.3676492622326135, 30.966330331633575, 55.47538967849264
+10009, 11.01028048638153, 5.809286996003361, 16.69765805608604, 74.93466680068349
+10014, 14.76009423643455, 7.028290843423581, 38.297265935139755, 52.74831538445879
+10019, 14.75219175313747, 7.020491283113653, 38.191880041912086, 52.886542354604735
+10029, 10.622508188742058, 6.312460561811112, 18.25563221896085, 74.51301795448481
+10031, 12.51872099118389, 6.276144595273961, 24.080075420557996, 66.33473764841057
+10051, 13.290568693587785, 5.999000745442376, 25.97693550756574, 62.84890553841633
+10053, 11.374403533368802, 6.258990338763394, 19.957686882933707, 72.38848730606487
+10056, 14.221562289471542, 6.1794045077543185, 31.770664359612127, 57.05454021123968
+10064, 12.729579225705642, 6.964127503403579, 28.854589132358804, 62.675186492768844
+End: Mon Apr 27 20:53:57 CEST 2026
+
+
+PS:
+
+Read file <batch_output/cuda_kernel_28307931.err> for stderr output of this job.
+
