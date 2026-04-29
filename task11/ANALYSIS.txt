@@ -1,0 +1,102 @@
+Task 11 - CPU-parallel Numba Comparison
+========================================
+
+Summary
+-------
+- Task 7 (baseline): single-process Numba JIT run with N=20 produced a wall time of 41.88 s.
+- Task 11 (optimized): CPU-parallel Numba run with N=20 and `workers=4` produced a wall time of 20.51 s.
+- Measured speedup (Task7 numba / Task11 numba_parallel): 2.042x.
+- Task 8 (custom CUDA kernel): N=10 produced a wall time of 11.25 s.
+- Task 11 now also supports shard-based job-array execution across multiple jobs.
+
+What changed (implementation)
+------------------------------
+- Core numerical method: unchanged. Both Task 7 and Task 11 use the same two-grid Jacobi solver (read from `u`, write to `u_next`, then swap) so numerical behaviour is preserved.
+- JIT compilation: both use `numba.njit` for the Jacobi kernel, removing Python-level inner-loop overhead. Task 11 warms-up the JIT in the parent process before forking worker processes.
+- Parallelization strategy: Task 11 parallelizes at the building level using `multiprocessing.Pool` with `pool.imap_unordered(process_building, args, chunksize=1)`. Each worker process loads the required arrays for its assigned building, runs the Numba-compiled `jacobi_numba` kernel, and returns summary statistics.
+- Sharding / job arrays: Task 11 now accepts optional start/stop indices so the full workload can be split across multiple independent batch jobs. A new LSF array script, `task11/job_array_time_improvement_cpu_numba.sh`, divides 4571 buildings into 4 shards.
+- I/O and data loading: each worker loads per-building numpy files from `LOAD_DIR` (unchanged data format). This means per-worker I/O can impact scaling for high worker counts if storage bandwidth becomes a bottleneck.
+- Convergence/correctness: the solver uses the same `MAX_ITER` and `ABS_TOL` thresholds as before; stopping criteria and numerical routines were not altered.
+
+Measured numbers (N=20)
+----------------------
+- Task 7 (single-process Numba): wall_time = 41.88 s (file: task7/batch_output/numba_compare_28218343.out)
+- Task 11 (numba_parallel, workers=4): wall_time = 20.51 s (file: task11/batch_output/time_improvement_numba_cpu_28325506.out)
+
+Measured numbers (Task 8 GPU run, N=10)
+--------------------------------------
+- Task 8 (custom CUDA kernel): wall_time = 11.25 s (file: task8/batch_output/cuda_kernel_28307931.err)
+
+Per-building cost (measured)
+----------------------------
+- Task 7 per-building: 41.88 s / 20 = 2.094 s per building
+- Task 11 per-building: 20.51 s / 20 = 1.026 s per building
+- Task 8 per-building: 11.25 s / 10 = 1.125 s per building
+
+Projected full-dataset time (4571 buildings)
+--------------------------------------------
+- Using Task 7 (single-process Numba) per-building cost:
+	- 2.094 s/building × 4571 buildings = 9,572 s ≈ 2 h 39 m 32 s
+
+- Using Task 11 (numba_parallel, workers=4) per-building cost:
+	- 1.026 s/building × 4571 buildings = 4,687 s ≈ 1 h 18 m 7 s
+
+- Using Task 8 (custom CUDA kernel) per-building cost:
+	- 1.125 s/building × 4571 buildings = 5,143 s ≈ 1 h 25 m 43 s
+
+Observed benefits and limits
+---------------------------
+- Wall-time reduction: the optimized Task 11 run reduces the projected full-run time from ~9,572 s to ~4,687 s (~51% reduction).
+- Measured speedup for the sample run: 2.042× (consistent with the ratio of the measured N=20 wall times).
+- Compared with Task 8, Task 11 is also faster on a per-building basis: about 1.10× lower wall time per building (1.125 s vs. 1.026 s), or a projected reduction from ~5,143 s to ~4,687 s for 4571 buildings.
+- Parallel scaling is sub-linear vs. ideal `workers` (4×) because of:
+	- per-process overheads (process startup, task dispatching);
+	- per-building file I/O (each worker loads `.npy` files independently);
+	- limited per-core memory bandwidth and possible contention when multiple workers run on the same socket.
+
+Job-array projection
+--------------------
+- The shard-based job-array mode keeps the per-job CPU-parallel Numba speedup, but runs several shards concurrently on separate batch jobs.
+- Using the measured Task 11 rate as a baseline, a 4-way job array would reduce the projected full-dataset wall-clock from ~4,687 s to about 1,172 s (~19 m 32 s), assuming near-linear scaling across the 4 jobs and enough cluster capacity.
+- This is the fastest practical configuration in the current repo without changing the numerical method itself: split the 4571 buildings into 4 shards, run 4 jobs in parallel, and keep 4 CPU workers inside each shard.
+- Real performance may be slightly worse than the linear estimate because each shard still reloads data independently and the scheduler may not start every array task at the same moment.
+
+Task 8 vs Task 11 interpretation
+---------------------------------
+- Task 8 uses a custom CUDA kernel with a fixed number of Jacobi iterations, so it avoids the convergence-check synchronization problem that affected the CuPy approach in Task 9.
+- Even so, the measured Task 8 run is still slightly slower per building than Task 11 for this input size: the GPU kernel launch/transfer overhead and the small per-building workload leave less room for GPU advantage.
+- The Task 11 implementation avoids GPU transfer overhead entirely and instead spreads building-level work across CPU processes, which is a better fit for this workload size and input pattern.
+
+Notes on reproducibility and accuracy
+------------------------------------
+- The numerical algorithm was not changed, so outputs should be numerically equivalent to Task 7's (Task 7 reported `# ACCURACY max_abs_diff=0.000000e+00` for the sample). Task 11's run does not currently emit a max-abs-diff line; if you want an explicit verification step, we can add a post-run comparer that loads both outputs and prints a `# ACCURACY` line.
+- The job script for Task 11 includes a JIT warm-up in the parent process to avoid paying heavy compile cost inside workers; compilation time is therefore amortized and not counted in the worker timing measure.
+
+Recommended next step
+---------------------
+- If you want the absolute best wall-clock time, submit the new job-array script and run the 4 shards concurrently.
+
+
+Files referenced
+----------------
+- task7/batch_output/numba_compare_28218343.out
+- task11/batch_output/time_improvement_numba_cpu_28325506.out
+- task8/batch_output/cuda_kernel_28307931.err
+- task11/job_array_time_improvement_cpu_numba.sh
+
+Summary table (N=20 -> projected 4571)
+------------------------------------
+- Baseline (Task 7 single-process Numba): 41.88 s (N=20) -> 9,572 s (4571)
+- Optimized (Task 11 numba_parallel, workers=4): 20.51 s (N=20) -> 4,687 s (4571)
+
+Summary table (normalized per-building comparison)
+-------------------------------------------------
+- Task 8 custom CUDA kernel: 1.125 s/building -> 5,143 s projected for 4571 buildings
+- Task 7 single-process Numba: 2.094 s/building -> 9,572 s projected for 4571 buildings
+- Task 11 CPU-parallel Numba: 1.026 s/building -> 4,687 s projected for 4571 buildings
+- Task 11 vs Task 8 speedup: 1.10x faster on a per-building basis
+
+Summary table (best-case job-array projection)
+--------------------------------------------
+- Task 11 with 4 array jobs and 4 workers per job: about 1,172 s projected wall-clock for 4571 buildings
+- That is about 4.0x faster than the current single-job Task 11 estimate, assuming near-linear parallel scaling across jobs
