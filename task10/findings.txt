@@ -20,5 +20,3 @@ pythondef jacobi(u, interior_mask, max_iter):
 
     return u
 This mirrors the design decision already made in the custom CUDA kernel implementation, where fixed iterations were used for the same reason. With this fix, the GPU can run the entire computation without interruption, which should significantly improve the speedup over the NumPy reference beyond the 2.66x observed before profiling.
-
-Save that as something like task10_profiling_report.txt and push it to the repo.
