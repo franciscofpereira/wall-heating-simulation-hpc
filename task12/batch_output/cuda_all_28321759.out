@@ -1,0 +1,68 @@
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 28321759: <cuda_all_floorplans_gpuh100> in cluster <dcc> Done
+
+Job <cuda_all_floorplans_gpuh100> was submitted from host <n-62-9-40> by user <s252992> in cluster <dcc> at Wed Apr 29 09:40:06 2026
+Job was executed on host(s) <4*n-62-18-4>, in queue <gpua40>, as user <s252992> in cluster <dcc> at Wed Apr 29 09:47:11 2026
+</zhome/59/5/223479> was used as the home directory.
+</zhome/59/5/223479/Documents/Python-and-HPC/task12> was used as the working directory.
+Started at Wed Apr 29 09:47:11 2026
+Terminated at Wed Apr 29 11:03:15 2026
+Results reported at Wed Apr 29 11:03:15 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J cuda_all_floorplans_gpuh100
+#BSUB -q gpua40
+#BSUB -n 4
+#BSUB -R "span[hosts=1]"
+#BSUB -R "rusage[mem=16GB]"
+#BSUB -W 02:30
+#BSUB -o batch_output/cuda_all_%J.out
+#BSUB -e batch_output/cuda_all_%J.err
+
+mkdir -p batch_output
+
+source /dtu/projects/02613_2025/conda/conda_init.sh
+conda activate 02613_2026
+
+cd ~/Documents/Python-and-HPC/task12
+
+N=4571
+echo "=== Running all $N floorplans with CUDA kernel ==="
+echo "Start: $(date)"
+
+python ../task8/simulate_cuda_kernel.py $N > batch_output/results_all.csv
+
+echo "End: $(date)"
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   4497.00 sec.
+    Max Memory :                                 19756 MB
+    Average Memory :                             15016.82 MB
+    Total Requested Memory :                     65536.00 MB
+    Delta Memory :                               45780.00 MB
+    Max Swap :                                   -
+    Max Processes :                              4
+    Max Threads :                                10
+    Run time :                                   4564 sec.
+    Turnaround time :                            4989 sec.
+
+The output (if any) follows:
+
+=== Running all 4571 floorplans with CUDA kernel ===
+Start: Wed Apr 29 09:47:15 CEST 2026
+End: Wed Apr 29 11:03:15 CEST 2026
+
+
+PS:
+
+Read file <batch_output/cuda_all_28321759.err> for stderr output of this job.
+
