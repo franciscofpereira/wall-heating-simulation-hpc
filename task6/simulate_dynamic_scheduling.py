@@ -1,11 +1,10 @@
 """
-Task 6: Parallel Jacobi simulation with dynamic scheduling.
-Usage: python simulate_dynamic_scheduling.py <N> <num_workers>
+Task 6: The amount of iterations needed to reach convergence will vary from floorplan to floorplan. 
+Re-do your parallelization experiment using dynamic scheduling.
 
-Dynamic scheduling: buildings are submitted as individual tasks.
-Workers pull the next available building when they become idle.
-This helps when floorplans need different numbers of iterations
-to reach convergence.
+- Did it get faster? By how much?
+
+- Did the speed-up improve or worsen?
 """
 
 import sys

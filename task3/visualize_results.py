@@ -1,6 +1,5 @@
 """
-Task 3: Visualize simulation results for a few floorplans.
-Runs the Jacobi solver and plots the resulting temperature distribution.
+Task 3: Visualize the simulation results for a few floorplans.
 """
 from os.path import join
 import numpy as np

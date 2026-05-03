@@ -1,9 +1,17 @@
 """
-Task 5: Parallel Jacobi simulation with static scheduling.
-Usage: python simulate_parallel.py <N> <num_workers>
+Task 5: Make a new Python program where you parallelize the computations over the floorplans.
+ Use static scheduling such that each worker is assigned the same amount of floorplans to process. 
+ You should use no more than 100 floorplans for your timing experiments. 
+ Again, use a batch job to ensure consistent results.
 
-Static scheduling: buildings are pre-divided into equal chunks upfront.
-Each worker receives its fixed chunk and processes it sequentially.
+- Measure the speed-up as more workers are added. Plot your speed-ups.
+
+- Estimate your parallel fraction according to Amdahl's law. How much (roughly) is parallelized?
+
+- What is your theoretical maximum speed-up according to Amdahl's law? How much of that did you achieve? 
+  How many cores did that take?
+
+- How long would you estimate it would take to process all floorplans using your fastest parallel solution?
 """
 import sys
 import time

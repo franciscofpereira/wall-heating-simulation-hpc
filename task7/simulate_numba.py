@@ -1,10 +1,12 @@
 """
-Task 7: Jacobi simulation with Numba JIT on CPU.
-Usage: python simulate_numba.py <N>
+Task 7: Implement another solution where you rewrite the jacobi function using Numba JIT on the CPU.
 
-Implements a cache-friendly Jacobi kernel in Numba where:
-- The inner loop iterates over contiguous columns (row-major friendly).
-- Two arrays are swapped each iteration to avoid read/write hazards.
+- Run and time the new solution for a small subset of floorplans. 
+  How does the performance compare to the reference?
+
+- Explain your function. How did you ensure your access pattern works well with the CPU cache?
+
+- How long would it now take to process all floorplans?
 """
 
 import sys

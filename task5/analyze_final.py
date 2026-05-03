@@ -103,5 +103,5 @@ for bar, w, t in zip(bars, workers, times):
 
 plt.tight_layout()
 plt.savefig('speedup_final.png', dpi=120, bbox_inches='tight')
-print(f"\n✓ Saved: speedup_final.png")
+print(f"\n Saved: speedup_final.png")
 plt.show()

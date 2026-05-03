@@ -1,3 +1,8 @@
+'''
+Task 11: (Optional) Improve the performance of one or more of your solutions further. 
+For example, parallelize your CPU JIT solution. 
+Or use job arrays to parallelize a solution over multiple jobs. How fast can you get?
+'''
 from os.path import join
 import sys
 import time

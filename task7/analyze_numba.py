@@ -1,14 +1,5 @@
 """
-Task 7: Analyze Numba timing results and write final answers.
-
-Reads task7/batch_output/*.out for lines:
-  # TIMING impl=reference N=<N> wall_time=<seconds>
-  # TIMING impl=numba N=<N> wall_time=<seconds>
-  # ACCURACY max_abs_diff=<value>
-
-Outputs:
-- numba_comparison.png
-- ANALYSIS.txt
+Task 7: Plot Numba timing results.
 """
 
 from pathlib import Path
@@ -44,67 +35,6 @@ def parse_latest(batch_dir: Path):
     return None
 
 
-def write_analysis(path: Path, result):
-    lines = []
-    lines.append("Task 7 - Numba JIT CPU Analysis")
-    lines.append("===============================")
-    lines.append("")
-
-    if result is None:
-        lines.append("No valid Task 7 timing output found in batch_output/*.out.")
-        lines.append("Run job_numba_timing.sh first, then rerun analyze_numba.py.")
-        lines.append("")
-        lines.append("Required questions still pending:")
-        lines.append("- 7a) Runtime comparison to reference")
-        lines.append("- 7c) Full-dataset runtime estimate")
-        lines.append("")
-        lines.append("7b) CACHE ACCESS EXPLANATION")
-        lines.append("============================")
-        lines.append("The Numba kernel uses row-major friendly loops: i outer, j inner.")
-        lines.append("This makes accesses u[i, j-1], u[i, j], u[i, j+1] contiguous in memory,")
-        lines.append("which improves cache-line utilization and reduces memory stalls.")
-        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        return
-
-    n = result['N']
-    t_ref = result['t_ref']
-    t_numba = result['t_numba']
-    speedup = t_ref / t_numba if t_numba > 0 else float('inf')
-
-    lines.append(f"Input size for timing: N={n}")
-    lines.append(f"Reference wall time: {t_ref:.2f}s")
-    lines.append(f"Numba wall time:     {t_numba:.2f}s")
-    lines.append(f"Measured speedup:    {speedup:.3f}x")
-    if result['max_abs_diff'] is not None:
-        lines.append(f"Max abs difference (reference vs numba): {result['max_abs_diff']:.3e}")
-    lines.append("")
-
-    lines.append("7a) PERFORMANCE VS REFERENCE")
-    lines.append("============================")
-    if speedup >= 1.0:
-        lines.append(f"Numba is faster by {speedup:.2f}x on this subset.")
-    else:
-        lines.append(f"Numba is slower (only {speedup:.2f}x of reference performance).")
-
-    lines.append("")
-    lines.append("7b) FUNCTION EXPLANATION + CACHE PATTERN")
-    lines.append("========================================")
-    lines.append("- Two-grid Jacobi: read from u, write to u_next, then swap.")
-    lines.append("- Keeps numerical behavior equivalent to the reference method.")
-    lines.append("- Row-major friendly traversal (i outer, j inner) improves locality.")
-    lines.append("- Neighbor reads reuse nearby cache lines, lowering memory traffic.")
-    lines.append("- JIT compilation removes Python loop overhead in the hot path.")
-
-    total_est = (t_numba / n) * 4571 if n > 0 else float('nan')
-    lines.append("")
-    lines.append("7c) FULL DATASET ESTIMATE (4571 BUILDINGS)")
-    lines.append("==========================================")
-    lines.append(f"Estimated total with Numba: {total_est:.0f}s")
-    lines.append(f"= {total_est/60:.1f} min = {total_est/3600:.2f} hours")
-
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
 def make_plot(path: Path, result):
     if result is None:
         return
@@ -136,13 +66,11 @@ if __name__ == '__main__':
     here = Path(__file__).resolve().parent
     result = parse_latest(here / "batch_output")
 
-    write_analysis(here / "ANALYSIS.txt", result)
     make_plot(here / "numba_comparison.png", result)
 
     if result is None:
         print("No completed Task 7 timing outputs found.")
     else:
         print(f"Using output file: {result['file'].name}")
-    print("Saved: ANALYSIS.txt")
     if result is not None:
         print("Saved: numba_comparison.png")

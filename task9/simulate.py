@@ -1,3 +1,12 @@
+"""
+Task 9: Adapt the reference solution to run on the GPU using CuPy.
+
+- Run and time the new solution for a small subset of floorplans. How does the performance compare to the reference?
+
+- How long would it now take to process all floorplans?
+
+- Was anything surprising about the performance?
+"""
 from os.path import join
 import sys
 

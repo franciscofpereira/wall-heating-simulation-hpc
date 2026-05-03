@@ -1,3 +1,16 @@
+"""
+Task 8: Implement another solution writing a custom CUDA kernel with Numba. 
+To synchronize threads between each iteration, the kernel should only perform a single iteration of the Jacobi solver. 
+Skip the early stopping criteria and just run for a fixed amount of iterations. 
+Write a helper function which takes the same inputs as the reference implementation (except for the atol input which is not needed)
+and then calls your kernel repeatedly to perform the implementations.
+
+- Briefly describe your new solution. How did you structure your kernel and helper function?
+
+- Run and time the new solution for a small subset of floorplans. How does the performance compare to the reference?
+
+- How long would it now take to process all floorplans?
+"""
 from os.path import join
 import sys
 import numpy as np

@@ -1,7 +1,7 @@
 """
-Task 1: Familiarize with the dataset.
-Loads and visualizes input data (domain + interior mask) for a few floorplans,
-then also shows a random one.
+Task 1: Familiarize yourself with the data. 
+Load and visualize the input data for a few floorplans using a seperate Python script, 
+Jupyter notebook or your preferred tool.
 """
 from os.path import join
 import numpy as np

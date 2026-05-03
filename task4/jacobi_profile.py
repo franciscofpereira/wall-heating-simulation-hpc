@@ -1,6 +1,6 @@
 """
-Task 4: Profile the jacobi function with kernprof.
-Run as: kernprof -l -v jacobi_profile.py
+Task 4: Profile the reference jacobi function using kernprof. 
+Explain the different parts of the function and how much time each part takes.
 """
 from os.path import join
 import numpy as np
