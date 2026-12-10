@@ -129,7 +129,7 @@ Each `taskN/` folder holds its Python scripts, the LSF job script(s) used to run
 
 ---
 
-##Running it
+## Running it
 
 The code targets the **DTU HPC cluster** (LSF scheduler) and reads the dataset from
 `/dtu/projects/02613_2025/data/modified_swiss_dwellings/`, so you need cluster access to run it as is.
