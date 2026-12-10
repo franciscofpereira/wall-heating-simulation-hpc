@@ -105,7 +105,7 @@ In short, with this wall-heating setup more than half of the apartments end up m
 
 ---
 
-## epository structure
+## Repository structure
 
 ```
 .
